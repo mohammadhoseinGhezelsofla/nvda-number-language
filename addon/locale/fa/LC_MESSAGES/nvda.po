@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: numberLanguage 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 08:45+0330\n"
+"PO-Revision-Date: 2026-11-28 08:45+0330\n"
+"Last-Translator: MoHamMad\n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Number Language"
+msgstr "زبان اعداد"
+
+msgid "&Enable custom number language"
+msgstr "&فعال‌سازی زبان سفارشی برای اعداد"
+
+msgid "Number &language:"
+msgstr "&زبان خواندن اعداد:"
+
+msgid "Announcement &mode:"
+msgstr "&حالت اعلام اعداد:"
+
+msgid "Convert to words + switch synth language (Recommended)"
+msgstr "تبدیل به حروف + تغییر زبان موتور گفتار (پیشنهادی)"
+
+msgid "Convert to words only (num2words)"
+msgstr "فقط تبدیل به حروف (num2words)"
+
+msgid "Switch synth language only (LangChangeCommand)"
+msgstr "فقط تغییر زبان موتور گفتار (LangChangeCommand)"
+
+msgid "Apply when navigating &character by character (single digits)"
+msgstr "اعمال هنگام &پیمایش کاراکتر به کاراکتر (تک‌رقم)"
+
+msgid "Read numbers starting with &zero digit by digit (e.g. phone numbers)"
+msgstr "خواندن رقم‌به‌رقم اعدادی که با &صفر شروع می‌شوند (مثل شماره تلفن)"
+
+msgid "&Maximum digits to read as a whole number:"
+msgstr "&حداکثر تعداد ارقام برای خواندن به‌صورت یک عدد کامل:"
+
+msgid "Announce &separators between numbers in target language (dot, slash, etc.)"
+msgstr "اعلام &جداکننده‌های بین اعداد به زبان انتخابی (نقطه، اسلش و...)"
+
+msgid "Use &natural/colloquial number style (omit 'and' in English, colloquial 'ُ' in Persian)"
+msgstr "استفاده از سبک &کوتاه و محاوره‌ای اعداد (حذف and در انگلیسی و تبدیل «و» فارسی به «ُ»)"
+
+msgid "&Quick-cycle languages (comma-separated codes, e.g. en,fa,ar):"
+msgstr "زبان‌های چرخش &سریع (کدهای جداشده با ویرگول، مثلاً en,fa,ar):"
+
+msgid "Toggle custom number language on or off"
+msgstr "روشن یا خاموش کردن زبان سفارشی اعداد"
+
+msgid "Number language enabled"
+msgstr "زبان سفارشی اعداد روشن شد"
+
+msgid "Number language disabled"
+msgstr "زبان سفارشی اعداد خاموش شد"
+
+msgid "Cycle target language for numbers"
+msgstr "تغییر سریع زبان هدف برای اعداد"
+
+msgid "Number language: {language}"
+msgstr "زبان اعداد: {language}"
+
+msgid "Cycle number announcement mode"
+msgstr "تغییر حالت اعلام اعداد"
+
+msgid "Convert to words + switch synth language"
+msgstr "تبدیل به حروف به همراه تغییر زبان"
+
+msgid "Convert to words only"
+msgstr "فقط تبدیل به حروف"
+
+msgid "Switch synth language only"
+msgstr "فقط تغییر زبان موتور گفتار"
+
+msgid "Number mode: {mode}"
+msgstr "حالت اعلام اعداد: {mode}"
+
+msgid "Open Number Language settings"
+msgstr "باز کردن تنظیمات زبان اعداد"

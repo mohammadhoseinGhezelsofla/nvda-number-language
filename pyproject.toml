@@ -1,0 +1,24 @@
+[project]
+name = "nvda-number-language"
+version = "1.0.0"
+description = "NVDA add-on to announce numbers from any script in your chosen language."
+readme = "readme.md"
+requires-python = ">=3.11"
+license = { file = "COPYING.txt" }
+authors = [
+	{ name = "Mohammadhosein Ghezelsofla", email = "mohammadhosein.ghezelsofla@gmail.com" },
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/mohammadhoseinGhezelsofla/nvda-number-language"
+
+[dependency-groups]
+build = [
+	"scons==4.10.1",
+	"Markdown==3.10",
+	"tomlkit==0.15.0",
+]
+dev = [
+	{ include-group = "build" },
+]
