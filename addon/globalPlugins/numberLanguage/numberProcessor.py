@@ -69,6 +69,19 @@ _DIGIT_CACHE: dict[tuple[str, str], str] = {}
 _THOUSANDS_CHARS = frozenset(",\u066c\u060c")
 _DECIMAL_CHARS = frozenset(".\u066b")
 
+# Trailing sentence/phrase punctuation immediately after a number (followed by closing quotes/parens,
+# whitespace, or end-of-string). Keeping this attached to the preceding number segment ensures NVDA's
+# complex symbol lookbehind (e.g. `(?<=[^\s.])\.` for `. sentence ending`) succeeds instead of
+# stripping the period at symbol level `none`.
+_TRAILING_SENTENCE_PUNCT_RE = re.compile(
+	r"^((?:\.(?!\.)|[!?\u061f;\u061b:,\u060c])[\"'”’)\]]*)(?=\s|$)"
+)
+
+# Detects sentence-ending punctuation followed by whitespace right before a number so we can
+# capitalize the first letter of the converted number words (letting eSpeak NG recognize the
+# sentence boundary natively after `<voice>` without injecting artificial delays).
+_PRECEDING_SENTENCE_END_RE = re.compile(r"(?:[^\s.]\.|[!?\u061f])[\"'”’)\]]*\s+$")
+
 # Master prioritized tokenizer applied on digit-normalized text (1:1 code point length).
 _TOKEN_PATTERN = re.compile(
 	r"(?P<hex_literal>(?<![A-Za-z0-9_])0[xX][0-9A-Fa-f]+(?![A-Za-z0-9_]))"
@@ -538,16 +551,40 @@ def _format_match(match: re.Match[str], raw_text: str, cfg: ProcessorConfig) -> 
 	return [TextSegment(raw_slice, is_number=False)]
 
 
+def _preceding_ends_sentence(out: list[TextSegment]) -> bool:
+	"""Return True if the accumulated text in `out` ends with sentence-ending punctuation + space."""
+	if not out:
+		return False
+	# Look at the tail of the last 2 segments (covers both `"سلام. "` and `["five.", " "]`).
+	tail = "".join(s.text for s in out[-2:])
+	return bool(_PRECEDING_SENTENCE_END_RE.search(tail))
+
+
 def _append_segment_with_spacing(
 	out: list[TextSegment],
 	seg: TextSegment,
 	add_word_boundaries: bool,
+	attach_trailing_punct: bool = False,
 ) -> None:
 	"""Append `seg` to `out`, coalescing adjacent same-kind segments and inserting spacing if needed."""
 	if not seg.text:
 		return
+	if add_word_boundaries and seg.is_number and _preceding_ends_sentence(out):
+		if seg.text[0].islower():
+			seg = TextSegment(seg.text[0].upper() + seg.text[1:], is_number=True)
 	if out:
 		prev = out[-1]
+		if attach_trailing_punct and prev.is_number and not seg.is_number:
+			punct_match = _TRAILING_SENTENCE_PUNCT_RE.match(seg.text)
+			if punct_match:
+				punct = punct_match.group(1)
+				out[-1] = TextSegment(prev.text + punct, is_number=True)
+				rest = seg.text[len(punct) :]
+				if not rest:
+					return
+				seg = TextSegment(rest, is_number=False)
+				prev = out[-1]
+
 		if (
 			add_word_boundaries
 			and (prev.is_number != seg.is_number)
@@ -587,6 +624,7 @@ def segment_text(text: str, cfg: ProcessorConfig | None = None) -> list[TextSegm
 				segments,
 				TextSegment(text[last_end:start], is_number=False),
 				add_word_boundaries,
+				attach_trailing_punct=True,
 			)
 		for seg in _format_match(match, text, cfg):
 			_append_segment_with_spacing(segments, seg, add_word_boundaries)
@@ -597,6 +635,7 @@ def segment_text(text: str, cfg: ProcessorConfig | None = None) -> list[TextSegm
 			segments,
 			TextSegment(text[last_end:], is_number=False),
 			add_word_boundaries,
+			attach_trailing_punct=True,
 		)
 
 	return segments

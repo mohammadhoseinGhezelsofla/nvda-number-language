@@ -1,6 +1,6 @@
 [project]
 name = "nvda-number-language"
-version = "1.0.0"
+version = "1.1.0"
 description = "NVDA add-on to announce numbers from any script in your chosen language."
 readme = "readme.md"
 requires-python = ">=3.11"

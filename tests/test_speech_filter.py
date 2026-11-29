@@ -159,6 +159,58 @@ class TestSpeechFilter(unittest.TestCase):
 			],
 		)
 
+	def test_preserves_sentence_period_pause_before_and_after_numbers(self) -> None:
+		cfg = ProcessorConfig(target_lang="en", mode="hybrid")
+
+		# Period after a number stays attached to the number segment (no artificial BreakCommand)
+		out_after = self._filter(["تعداد 5. سلام"], cfg)
+		self.assertEqual(
+			out_after,
+			[
+				"تعداد ",
+				FakeLangChangeCommand("en"),
+				"five.",
+				FakeLangChangeCommand(None),
+				" سلام",
+			],
+		)
+
+		# Period before space and a number capitalizes the first letter so eSpeak NG pauses natively
+		out_before = self._filter(["سلام. 5"], cfg)
+		self.assertEqual(
+			out_before,
+			[
+				"سلام. ",
+				FakeLangChangeCommand("en"),
+				"Five",
+				FakeLangChangeCommand(None),
+			],
+		)
+
+		# Period at the very end of utterance
+		out_end = self._filter(["تعداد 5."], cfg)
+		self.assertEqual(
+			out_end,
+			[
+				"تعداد ",
+				FakeLangChangeCommand("en"),
+				"five.",
+				FakeLangChangeCommand(None),
+			],
+		)
+
+		# Ellipsis before a number does not capitalize
+		out_ellipsis = self._filter(["سلام... 5"], cfg)
+		self.assertEqual(
+			out_ellipsis,
+			[
+				"سلام... ",
+				FakeLangChangeCommand("en"),
+				"five",
+				FakeLangChangeCommand(None),
+			],
+		)
+
 
 if __name__ == "__main__":
 	unittest.main()

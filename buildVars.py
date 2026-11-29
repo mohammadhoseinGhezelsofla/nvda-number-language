@@ -12,15 +12,12 @@ addon_info = AddonInfo(
 	addon_description=_(
 		"""Announces numbers in any script using your chosen language by converting numbers to words and/or switching synthesizer language, with smart handling for decimals, thousands separators, IPs, versions, dates, times, ordinals, and phone numbers."""
 	),
-	addon_version="1.0.0",
+	addon_version="1.1.0",
 	# Translators: what's new content for the add-on version to be shown in the add-on store
 	addon_changelog=_(
-		"""Initial release:
-- Supports digits from any Unicode script (Latin, Persian, Arabic-Indic, Devanagari, Thai, Fullwidth, etc.).
-- Three announcement modes: Hybrid (words + LangChangeCommand), words only, or LangChangeCommand only.
-- Smart handling of thousands separators, decimals, IPv4 addresses, versions, dates, times, ordinals, phone numbers, and leading zeros.
-- Optional natural/colloquial phrasing and automatic sync with NVDA's symbol level and Punctuation/symbol pronunciation settings.
-- NVDA settings panel and quick keyboard shortcuts."""
+		"""Version 1.1.0:
+- Preserved trailing sentence/phrase punctuation immediately after numbers so NVDA keeps sentence-ending pauses.
+- Capitalized converted number words after sentence-ending punctuation so synthesizers such as eSpeak NG preserve natural period pauses across language switches."""
 	),
 	addon_author="Mohammadhosein Ghezelsofla <mohammadhosein.ghezelsofla@gmail.com>",
 	addon_url="https://github.com/mohammadhoseinGhezelsofla/nvda-number-language",

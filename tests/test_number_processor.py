@@ -159,6 +159,31 @@ class TestDecimals(unittest.TestCase):
 		self.assertEqual(convert_text("foo.5", self.cfg), "foo.five")
 		self.assertEqual(convert_text("..5", self.cfg), "..five")
 		self.assertEqual(convert_text("تعداد ۳.", self.cfg), "تعداد three.")
+		# Sentence-ending period after a number stays attached to the number segment so NVDA
+		# recognizes `. sentence ending` instead of dropping the period at symbol level none.
+		self.assertEqual(
+			segment_text("تعداد 5. سلام", self.cfg),
+			[
+				TextSegment("تعداد ", is_number=False),
+				TextSegment("five.", is_number=True),
+				TextSegment(" سلام", is_number=False),
+			],
+		)
+		self.assertEqual(
+			segment_text("5. 10", self.cfg),
+			[
+				TextSegment("five.", is_number=True),
+				TextSegment(" ", is_number=False),
+				TextSegment("Ten", is_number=True),
+			],
+		)
+		self.assertEqual(
+			segment_text("سلام. 5", self.cfg),
+			[
+				TextSegment("سلام. ", is_number=False),
+				TextSegment("Five", is_number=True),
+			],
+		)
 
 
 class TestStructuredNumbers(unittest.TestCase):

@@ -1,3 +1,8 @@
+## Version 1.1.0
+
+- Preserved trailing sentence and phrase punctuation immediately after numbers so NVDA keeps sentence-ending pauses.
+- Capitalized converted number words after sentence-ending punctuation so synthesizers such as eSpeak NG preserve natural period pauses across language switches.
+
 ## Version 1.0.0
 
 - Initial release of Number Language for NVDA (2024.1 to 2026.3.1).
