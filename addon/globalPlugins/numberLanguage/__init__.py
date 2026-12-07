@@ -80,7 +80,7 @@ if _IN_NVDA:
 		@scriptHandler.script(
 			# Translators: Script description for toggling Number Language on/off.
 			description=_("Toggle custom number language on or off"),
-			gesture="kb:NVDA+shift+n",
+			gesture="kb:NVDA+alt+n",
 			speakOnDemand=True,
 		)
 		def script_toggleEnabled(self, gesture) -> None:

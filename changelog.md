@@ -1,3 +1,7 @@
+## Version 1.1.1
+
+- Changed the default toggle shortcut from `NVDA+Shift+N` to `NVDA+Alt+N` to avoid conflicting with NVDA's built-in laptop keyboard layout gesture.
+
 ## Version 1.1.0
 
 - Preserved trailing sentence and phrase punctuation immediately after numbers so NVDA keeps sentence-ending pauses.

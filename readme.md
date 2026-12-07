@@ -28,7 +28,7 @@ Open **NVDA Menu -> Preferences -> Settings -> Number Language** to customize ta
 
 ## Keyboard Shortcuts
 
-- `NVDA+Shift+N`: Toggle Number Language on or off.
+- `NVDA+Alt+N`: Toggle Number Language on or off.
 - `NVDA+Control+Shift+N`: Cycle through quick-cycle target languages.
 - `NVDA+Alt+Shift+N`: Cycle announcement mode.
 - *(Unassigned)* Open Number Language settings (can be assigned in NVDA Input Gestures).
